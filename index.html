@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دکتر سعیدی، استراتژیست برند</title>
+<meta name="claude:search" content="Bilingual Persian and English landing page for Dr. Saeedi, a brand and digital marketing strategist. A dark, sparse, scroll-driven page in the manner of a product launch site: a pinned portrait scene with a calligraphic signature that gives way to one statement, four services, a four-station process shown on a pinned stage with small animated illustrations, stacked sample case cards, three figures, one client quote and a call to book a conversation. Deep blue and saffron, with a switch between Farsi and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Gulzar&family=Instrument+Sans:wght@400..600&family=Vazirmatn:wght@200..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one thought per screen. Scenes are pinned and change in place as
+     the reader scrolls; words are few and large; the signature is the only ornament. */
+  --night: #070B2B;
+  --lapis: #2231B4;
+  --saffron: #F6B91E;
+  --mist: #E8ECF6;
+  --paper: #FFFFFF;
+  --dim: #AEB5E6;
+  --ink-soft: #4A5078;
+
+  --font-mark: "Gulzar", "Noto Nastaliq Urdu", serif;
+  --font-display: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --lh-display: 1.3;
+  --lh-body: 1.9;
+  --w-display: 800;
+  --gutter: clamp(20px, 5vw, 72px);
+  color-scheme: dark;
+}
+:root[lang="en"] {
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --lh-display: 1.04;
+  --lh-body: 1.6;
+  --w-display: 700;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--night); color: var(--paper);
+  font-family: var(--font-body); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3, p, blockquote, figure, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+h2 { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(2.2rem, 1rem + 6vw, 6.5rem); line-height: var(--lh-display); text-wrap: balance; }
+:root[lang="en"] h2, :root[lang="en"] h3 { letter-spacing: -0.03em; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; border-radius: 4px; }
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; width: 100%; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem; line-height: 1.4;
+  padding: 0.8em 1.6em; border-radius: 999px; text-decoration: none;
+  background: var(--saffron); color: var(--night); border: 2px solid var(--saffron);
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:hover { background: var(--paper); border-color: var(--paper); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--paper); border-color: rgba(255,255,255,.4); cursor: pointer; min-width: 3.2em; padding-inline: 1em; }
+.btn-ghost:hover { background: var(--paper); color: var(--night); }
+.btn-dark { background: var(--night); color: var(--paper); border-color: var(--night); }
+.btn-dark:hover { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.btn-sm { font-size: .88rem; padding: .5em 1.2em; }
+.nav-mark { font-family: var(--font-mark); font-size: 1.6rem; line-height: 1.9; text-decoration: none; }
+
+/* a slim bar that takes over once the opening scene has passed */
+.bar { position: fixed; top: 0; inset-inline: 0; z-index: 40; background: rgba(7,11,43,.72); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  border-bottom: 1px solid rgba(255,255,255,.1); transform: translateY(-101%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.bar.show { transform: none; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 54px; }
+.bar strong { font-family: var(--font-display); font-weight: 600; }
+.bar nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); font-size: .9rem; }
+.bar nav a:not(.btn) { text-decoration: none; color: var(--dim); }
+.bar nav a:not(.btn):hover { color: var(--paper); }
+
+/* ---------- scene 1: the portrait, then the statement ---------- */
+.hero-wrap { height: 240svh; }
+.hero { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; --hp: 0; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(74, 96, 245, .35), transparent 70%),
+    radial-gradient(60vmax 52vmax at 50% 58%, rgba(34, 49, 180, .95), transparent 70%);
+  animation: breathe 7s ease-in-out infinite alternate; }
+@keyframes breathe { to { opacity: .72; transform: scale(1.08); } }
+.nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; opacity: calc(1 - var(--hp) * 4); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.nav, .side { animation: fade-up .9s both; }
+.nav { animation-delay: .3s; } .side-a { animation-delay: 1.1s; } .side-b { animation-delay: 1.3s; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+
+.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); align-items: end; }
+.side { position: relative; z-index: 4; align-self: start; padding-top: clamp(32px, 11vh, 120px); opacity: calc(1 - var(--hp) * 4); }
+.side-a strong { display: block; font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(1.5rem, 1rem + 1.5vw, 2.3rem); line-height: var(--lh-display); }
+.side-a span { display: block; margin-top: .4em; color: var(--saffron); }
+.side-b { justify-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2em; max-width: 19em; }
+.lead { font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem); line-height: 1.75; text-wrap: balance; }
+:root[lang="en"] .lead { line-height: 1.4; }
+
+.poster { position: relative; height: 100%; aspect-ratio: 900 / 1468; align-self: stretch; max-height: 820px; margin-top: auto; }
+.ring { position: absolute; left: 50%; top: 2%; width: 128%; transform: translateX(-50%) scale(calc(1 + var(--hp) * 1.4)); opacity: calc(.9 - var(--hp) * 2.2); overflow: visible; }
+.ring circle { fill: none; stroke: var(--saffron); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; animation: ring 2.2s .4s cubic-bezier(.6,0,.2,1) both; transform-origin: 50% 50%; transform: rotate(-90deg); }
+@keyframes ring { from { stroke-dashoffset: 1; } }
+.portrait { position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 96%); mask-image: linear-gradient(#000 60%, transparent 96%);
+  transform: scale(calc(1 + var(--hp) * .14)); transform-origin: 50% 30%; filter: brightness(calc(1 - var(--hp) * 1.15)); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; animation: unveil 1.4s .15s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0); transform: translateY(70px) scale(1.05); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.mark {
+  position: absolute; left: 50%; bottom: 3%; z-index: 3; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-mark); font-weight: 400; font-size: clamp(7.5rem, 25vw, 24rem); line-height: 1.55; direction: rtl;
+  transform: translate(-50%, calc(var(--hp) * -18vh)) scale(calc(1 + var(--hp) * .5)); opacity: calc(1 - var(--hp) * 3.2);
+  text-shadow: 0 10px 60px rgba(7,11,43,.55);
+  animation: mark-in 1.7s .7s cubic-bezier(.65,0,.2,1) both;
+}
+/* the signature is written from right to left */
+@keyframes mark-in { from { clip-path: inset(-20% -10% -20% 110%); } to { clip-path: inset(-20% -10% -20% -10%); } }
+.statement { position: absolute; z-index: 6; inset-inline: var(--gutter); top: 50%; text-align: center; pointer-events: none;
+  transform: translateY(calc(-50% + (1 - var(--hp)) * 60px)); opacity: calc((var(--hp) - .32) * 6); font-size: clamp(2.3rem, 1rem + 6.4vw, 7rem); }
+.statement .w { color: rgba(255,255,255,.2); transition: color .3s; }
+.statement .w.lit { color: var(--paper); }
+.statement .w.lit.gold { color: var(--saffron); }
+.cue { position: absolute; z-index: 6; left: 50%; bottom: 18px; width: 1px; height: 46px; background: rgba(255,255,255,.25); overflow: hidden; opacity: calc(1 - var(--hp) * 6); }
+.cue::after { content: ""; position: absolute; inset: 0; background: var(--saffron); animation: cue 1.8s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+/* ---------- services ---------- */
+.services { padding-block: clamp(72px, 10vw, 152px); }
+.svc { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: clamp(18px, 2.4vw, 34px) clamp(12px, 2vw, 28px); border-top: 1px solid rgba(255,255,255,.16);
+  transition: background-color .25s, color .25s, padding .35s cubic-bezier(.2,.7,.2,1); border-radius: 6px; }
+.svc:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+.svc h3 { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(1.8rem, 1rem + 4.4vw, 5.2rem); line-height: var(--lh-display); }
+.svc i { font-style: normal; font-size: .9rem; white-space: nowrap; color: var(--saffron); transition: color .25s; }
+.svc:hover, .svc.on { background: var(--saffron); color: var(--night); border-color: transparent; padding-inline-start: clamp(24px, 4vw, 64px); }
+.svc:hover i, .svc.on i { color: var(--night); }
+.svc:hover + .svc, .svc.on + .svc { border-top-color: transparent; }
+
+/* ---------- scene 2: four stations, one story told on a stage ---------- */
+.journey { background: var(--mist); color: var(--night); height: 420svh; }
+.pin { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: clamp(24px, 5vw, 88px); row-gap: clamp(14px, 2.4vh, 28px);
+  padding-block: clamp(72px, 10vh, 104px) clamp(20px, 3.5vh, 40px); }
+.j-head { grid-column: 1 / -1; font-size: clamp(1.7rem, 1rem + 2.6vw, 3.4rem); }
+.steps { grid-column: 1; grid-row: 2; align-self: center; }
+.step { border-top: 1px solid #C6CDE8; opacity: .36; transition: opacity .45s; }
+.step:last-child { border-bottom: 1px solid #C6CDE8; }
+.step.on { opacity: 1; }
+.step button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(12px, 1.6vw, 24px); align-items: center; padding-block: clamp(10px, 1.9vh, 22px) 0; }
+.step button:focus-visible { outline: 3px solid var(--lapis); outline-offset: 2px; border-radius: 6px; }
+.step .k { width: 2.1em; height: 2.1em; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: .95rem; line-height: 1; color: var(--lapis); border: 1.5px solid currentColor; transition: background-color .4s, color .4s, border-color .4s; font-variant-numeric: tabular-nums; }
+.step.on .k { background: var(--saffron); border-color: var(--saffron); color: var(--night); }
+.step .t { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(1.5rem, 1rem + 2.3vw, 3.2rem); line-height: var(--lh-display); }
+:root[lang="en"] .step .t { letter-spacing: -0.03em; }
+.len { background: var(--paper); color: var(--lapis); border-radius: 999px; padding: .3em 1.1em; font-size: .88rem; font-weight: 500; white-space: nowrap; }
+.step p { padding-inline-start: calc(2.1em * .95 + clamp(12px, 1.6vw, 24px)); color: var(--ink-soft); font-size: clamp(1rem, .92rem + .35vw, 1.2rem);
+  max-height: 0; opacity: 0; overflow: hidden; transition: max-height .55s cubic-bezier(.2,.7,.2,1), opacity .4s, padding-bottom .55s; padding-bottom: clamp(10px, 1.9vh, 22px); }
+.step.on p { max-height: 6em; opacity: 1; }
+
+.stagebox { grid-column: 2; grid-row: 2; align-self: center; position: relative; width: 100%; aspect-ratio: 5 / 4; max-height: 100%; border-radius: 28px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, var(--lapis), var(--night) 70%); box-shadow: 0 40px 80px -44px rgba(12,17,64,.7); color: var(--paper); }
+.vis { position: absolute; inset: 0; display: grid; place-items: center; padding: 9%; opacity: 0; transform: scale(1.07); transition: opacity .6s, transform 1s cubic-bezier(.2,.7,.2,1); }
+.vis.on { opacity: 1; transform: none; }
+/* 1: listening */
+.wave { display: flex; align-items: center; gap: 1.3%; width: 88%; height: 56%; direction: ltr; }
+.wave i { flex: 1; height: calc(var(--h) * 1%); background: var(--saffron); border-radius: 99px; animation: wave 1.3s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -110ms); }
+.wave i:nth-child(3n) { background: #8E9BFF; }
+@keyframes wave { to { transform: scaleY(.22); } }
+/* 2: one sentence */
+.sent { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(1.5rem, 1rem + 2.4vw, 3.3rem); line-height: 1.55; text-align: center; text-wrap: balance; max-width: 11em; }
+:root[lang="en"] .sent { line-height: 1.15; letter-spacing: -0.03em; }
+.sent em { font-style: normal; background: linear-gradient(var(--saffron), var(--saffron)) no-repeat 100% 92% / 0% .14em; transition: background-size 1s .45s cubic-bezier(.6,0,.2,1); }
+:root[dir="ltr"] .sent em { background-position: 0 92%; }
+.vis.on .sent em { background-size: 100% .14em; }
+/* 3: the brand board */
+.board { width: 92%; aspect-ratio: 16 / 10; display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(6px, 1vw, 12px); direction: rtl; }
+.board > * { border-radius: 14px; display: grid; place-items: center; transform: translateY(40px); opacity: 0; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s; transition-delay: calc(var(--n) * 90ms + .15s); }
+.vis.on .board > * { transform: none; opacity: 1; }
+.board .big { grid-row: 1 / 3; background: #0E4A3A; color: #EFE7CF; font-family: var(--font-mark); font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: 1.8; }
+.board .type { background: var(--paper); color: #0E4A3A; font-family: "Vazirmatn", sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1.2; }
+/* 4: being seen */
+.chart { width: 86%; height: 72%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6%; direction: ltr; }
+.chart b { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(2rem, 1rem + 3.6vw, 4.6rem); line-height: 1.1; color: var(--saffron); direction: rtl; text-align: start; }
+:root[dir="ltr"] .chart b { direction: ltr; }
+.bars { display: flex; align-items: flex-end; gap: 3%; border-bottom: 1px solid rgba(255,255,255,.3); }
+.bars i { flex: 1; height: calc(var(--h) * 1%); background: #7C8BFF; border-radius: 8px 8px 0 0; transform: scaleY(0); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--n) * 80ms + .2s); }
+.bars i:last-child { background: var(--saffron); }
+.vis.on .bars i { transform: none; }
+
+.rail { grid-column: 1 / -1; height: 2px; background: #CBD2EA; position: relative; }
+.rail i { position: absolute; inset: 0; background: var(--saffron); transform: scaleX(var(--jp, 0)); transform-origin: right; }
+:root[dir="ltr"] .rail i { transform-origin: left; }
+
+/* ---------- work: stacked cards ---------- */
+.work { padding-block: clamp(72px, 10vw, 152px); }
+.cases { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 28px; }
+.case { position: sticky; top: calc(76px + var(--i) * 22px); border-radius: 28px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(68svh, 540px);
+  box-shadow: 0 -24px 60px -30px rgba(0,0,0,.6); }
+.case-text { padding: clamp(24px, 4vw, 64px); display: flex; flex-direction: column; }
+.case h3 { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(2rem, 1.2rem + 3vw, 4rem); line-height: var(--lh-display); }
+.case .kind { margin-top: .3em; opacity: .75; }
+.result { margin-top: auto; padding-top: 1.6em; display: flex; flex-direction: column; }
+.result b { font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(2.6rem, 1.6rem + 4vw, 5.4rem); line-height: 1.15; }
+.plate { display: grid; place-items: center; direction: rtl; position: relative; min-height: 220px; overflow: hidden; }
+.plate span { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.m .case:not(.in) .plate span { transform: scale(1.5); }
+.c-narvan { background: #0E4A3A; color: #EFE7CF; }
+.c-narvan .plate { background: #0A3A2D; }
+.c-narvan .plate span { font-family: var(--font-mark); font-size: clamp(4.5rem, 13vw, 12rem); line-height: 1.7; }
+.c-mehrsa { background: #F2CFCB; color: #5A1830; }
+.c-mehrsa .plate { background: #EBBFBA; }
+.c-mehrsa .plate span { font-family: "Vazirmatn", sans-serif; font-weight: 200; font-size: clamp(4rem, 12vw, 11rem); line-height: 1.3; position: relative; }
+.c-mehrsa .plate::before { content: ""; position: absolute; width: min(46%, 300px); aspect-ratio: 1; border-radius: 50%; border: 1px solid currentColor; opacity: .4; }
+.c-tara { background: var(--saffron); color: var(--night); }
+.c-tara .plate { background: #EAAA0C; }
+.c-tara .plate span { font-family: "Vazirmatn", sans-serif; font-weight: 900; font-size: clamp(5rem, 16vw, 15rem); line-height: 1.2; }
+
+/* ---------- about ---------- */
+.about { background: var(--lapis); padding-block: clamp(72px, 10vw, 152px); position: relative; z-index: 1; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 104px); align-items: center; }
+.arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 30%, #FFD970, var(--saffron) 62%); }
+.arch img { position: absolute; top: 9%; left: 8%; width: 84%; max-width: none; }
+.about h2 { font-size: clamp(2rem, 1rem + 4.6vw, 5rem); }
+.figures { margin-top: clamp(32px, 5vw, 72px); padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid rgba(255,255,255,.25); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.figures b { display: block; font-family: var(--font-display); font-weight: var(--w-display); font-size: clamp(2.6rem, 1.4rem + 5vw, 6.4rem); line-height: 1.1; color: var(--saffron); font-variant-numeric: tabular-nums; }
+.figures span { color: #E3E6FB; }
+
+/* ---------- one quote ---------- */
+.quote { background: var(--mist); color: var(--night); padding-block: clamp(96px, 14vw, 220px); text-align: center; }
+.quote p { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 1rem + 3vw, 3.6rem); line-height: 1.6; max-width: 19em; margin-inline: auto; text-wrap: balance; color: var(--lapis); }
+:root[lang="en"] .quote p { line-height: 1.18; letter-spacing: -0.02em; }
+.quote cite { display: block; margin-top: 2em; font-style: normal; color: var(--ink-soft); }
+.quote cite b { color: var(--night); font-weight: 600; }
+
+/* ---------- invite ---------- */
+.invite { background: var(--saffron); color: var(--night); padding-block: clamp(96px, 14vw, 220px) clamp(64px, 8vw, 120px); position: relative; overflow: hidden; }
+.invite h2 { max-width: 10em; }
+.invite .btn { margin-top: 2em; font-size: 1.1rem; padding: 1em 2.2em; position: relative; }
+.invite .btn::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--night); animation: pulse 2.2s ease-out infinite; pointer-events: none; }
+@keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.8); } }
+.contact { margin-top: 1.8em; display: flex; flex-wrap: wrap; gap: .4em 2em; }
+.contact bdi { font-weight: 600; }
+.ghost-mark { position: absolute; inset-inline-end: -2vw; bottom: -12%; font-family: var(--font-mark); font-size: clamp(8rem, 30vw, 30rem); line-height: 1.5; color: #EAAA0C; pointer-events: none; direction: rtl; transform: translateX(calc(var(--gp, 0) * 14vw)); }
+.invite .wrap { position: relative; z-index: 1; }
+.foot { padding-block: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: .88rem; color: var(--dim); }
+.foot .nav-mark { color: var(--paper); font-size: 1.9rem; }
+
+/* ---------- arrivals ---------- */
+.m [data-r] { opacity: 0; transform: translateY(48px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 90ms); }
+.m [data-r="zoom"] { transform: scale(.86) translateY(40px); }
+.m h2[data-r] { transform: translateY(70px) skewY(2.5deg); }
+.m [data-r].in { opacity: 1; transform: none; }
+.m .svc.in { transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, padding .35s cubic-bezier(.2,.7,.2,1); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 900px) {
+  .bar nav a:not(.btn) { display: none; }
+  .nav .btn:not(.btn-ghost) { display: none; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 0; }
+  .poster { grid-row: 1; justify-self: center; max-width: 100%; }
+  .side { padding-top: 0; align-self: auto; }
+  .side-a { grid-row: 2; text-align: center; padding-top: 10px; }
+  .side-b { grid-row: 3; justify-self: center; align-items: center; padding-block: 14px 76px; }
+  .lead { display: none; }
+  .mark { font-size: clamp(7rem, 42vw, 13rem); bottom: -2%; }
+  .ring { width: 118%; }
+  .pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; min-height: 560px; padding-top: 66px; }
+  .stagebox { grid-column: 1; grid-row: 2; aspect-ratio: auto; height: 100%; min-height: 150px; border-radius: 22px; }
+  .steps { grid-row: 3; }
+  .step .len { font-size: .8rem; }
+  .case { grid-template-columns: minmax(0, 1fr); top: calc(66px + var(--i) * 14px); min-height: 0; }
+  .plate { order: -1; min-height: 26svh; }
+  .case-text { padding: 20px 22px 26px; }
+  .result { padding-top: 1em; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .arch { width: min(260px, 100%); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-wrap { height: auto; } .hero { position: relative; height: auto; overflow: visible; }
+  .statement { position: static; transform: none; opacity: 1; padding-block: 72px; } .statement .w { color: var(--paper); }
+  .cue { display: none; }
+  .journey { height: auto; } .pin { position: static; height: auto; }
+  .pin { display: block; } .step { opacity: 1; } .step p { max-height: none; opacity: 1; } .rail { display: none; }
+  .stagebox { aspect-ratio: auto; margin-top: 32px; display: grid; } .vis { position: relative; opacity: 1; transform: none; min-height: 280px; }
+  .vis .board > *, .vis .bars i { transform: none; opacity: 1; } .sent em { background-size: 100% .14em; }
+  .case { position: relative; top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <strong data-i18n="name">دکتر سعیدی</strong>
+    <nav aria-label="بخش‌ها">
+      <a href="#services" data-i18n="nav_s">خدمات</a>
+      <a href="#journey" data-i18n="nav_j">مسیر</a>
+      <a href="#work" data-i18n="nav_w">نمونه‌کارها</a>
+      <a class="btn btn-sm" href="#invite" data-i18n="cta">رزرو گفت‌وگو</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero-wrap" id="hw">
+  <header class="hero" id="top">
+    <div class="wrap nav">
+      <a class="nav-mark" href="#top" aria-label="سعیدی">سعیدی</a>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="lang" type="button" aria-label="Switch to English">EN</button>
+        <a class="btn" href="#invite" data-i18n="cta">رزرو گفت‌وگو</a>
+      </div>
+    </div>
+    <div class="wrap stage">
+      <p class="side side-a">
+        <strong data-i18n="name">دکتر سعیدی</strong>
+        <span data-i18n="role">استراتژیست برند و دیجیتال مارکتینگ</span>
+      </p>
+      <div class="poster">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1"/></svg>
+        <div class="portrait"><img src="portrait.webp" alt="" width="900" height="1468"></div>
+        <h1 class="mark" id="mark" aria-label="دکتر سعیدی">سعیدی</h1>
+      </div>
+      <div class="side side-b">
+        <p class="lead" data-i18n="lead">اسم شما را به برندی تبدیل می‌کنم که به یاد بماند.</p>
+        <a class="btn" href="#invite" data-i18n="cta">رزرو گفت‌وگو</a>
+      </div>
+    </div>
+    <h2 class="statement" id="reveal" data-i18n="belief_h" data-gold="4">مردم محصول‌ها را مقایسه می‌کنند. برندها را به خاطر می‌سپارند.</h2>
+    <i class="cue" aria-hidden="true"></i>
+  </header>
+</div>
+
+<main>
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="svc"><h3 data-i18n="v1_h">استراتژی برند</h3><i data-i18n="v1_t">۳ تا ۵ هفته</i></div>
+      <div class="svc"><h3 data-i18n="v2_h">نام و هویت بصری</h3><i data-i18n="v2_t">۶ تا ۸ هفته</i></div>
+      <div class="svc"><h3 data-i18n="v3_h">کمپین دیجیتال</h3><i data-i18n="v3_t">دوره‌های ۹۰ روزه</i></div>
+      <div class="svc"><h3 data-i18n="v4_h">برند شخصی مدیران</h3><i data-i18n="v4_t">همراهی ماهانه</i></div>
+    </div>
+  </section>
+
+  <section class="journey" id="journey">
+    <div class="pin wrap">
+      <h2 class="j-head" data-i18n="j_h">از اسم تا نشان، در چهار ایستگاه</h2>
+      <ol class="steps" id="steps">
+        <li class="step on">
+          <button type="button"><span class="k" data-i18n="n1">۱</span><span class="t" data-i18n="s1_h">شنیدن</span><span class="len" data-i18n="s1_len">دو هفته</span></button>
+          <p data-i18n="s1_o">دو هفته فقط گوش می‌دهم: به شما، تیم‌تان و ده مشتری واقعی.</p>
+        </li>
+        <li class="step">
+          <button type="button"><span class="k" data-i18n="n2">۲</span><span class="t" data-i18n="s2_h">تعریف</span><span class="len" data-i18n="s2_len">سه هفته</span></button>
+          <p data-i18n="s2_o">برند را در یک جمله می‌نویسیم. هر تصمیم بعدی با آن سنجیده می‌شود.</p>
+        </li>
+        <li class="step">
+          <button type="button"><span class="k" data-i18n="n3">۳</span><span class="t" data-i18n="s3_h">ساختن</span><span class="len" data-i18n="s3_len">شش هفته</span></button>
+          <p data-i18n="s3_o">نام، رنگ، خط و کتابچه‌ی برند ساخته می‌شوند.</p>
+        </li>
+        <li class="step">
+          <button type="button"><span class="k" data-i18n="n4">۴</span><span class="t" data-i18n="s4_h">دیده‌شدن</span><span class="len" data-i18n="s4_len">نود روز اول</span></button>
+          <p data-i18n="s4_o">کمپین شروع می‌شود و عددها را هر هفته با هم مرور می‌کنیم.</p>
+        </li>
+      </ol>
+      <div class="stagebox" aria-hidden="true">
+        <div class="vis on"><div class="wave"><i style="--h:28;--n:0"></i><i style="--h:46;--n:1"></i><i style="--h:70;--n:2"></i><i style="--h:52;--n:3"></i><i style="--h:88;--n:4"></i><i style="--h:64;--n:5"></i><i style="--h:40;--n:6"></i><i style="--h:76;--n:7"></i><i style="--h:100;--n:8"></i><i style="--h:58;--n:9"></i><i style="--h:36;--n:10"></i><i style="--h:82;--n:11"></i><i style="--h:60;--n:12"></i><i style="--h:44;--n:13"></i><i style="--h:92;--n:14"></i><i style="--h:68;--n:15"></i><i style="--h:34;--n:16"></i><i style="--h:56;--n:17"></i><i style="--h:78;--n:18"></i><i style="--h:48;--n:19"></i><i style="--h:30;--n:20"></i><i style="--h:62;--n:21"></i></div></div>
+        <div class="vis"><p class="sent" data-i18n="v_sent">«قهوه‌ای که اسمش یادتان می‌ماند.»</p></div>
+        <div class="vis"><div class="board">
+          <span class="big" style="--n:0">نارون</span>
+          <span style="--n:1;background:#EFE7CF"></span><span style="--n:2;background:#F6B91E"></span>
+          <span class="type" style="--n:3">الف</span><span style="--n:4;background:#0A3A2D;border:1px solid rgba(255,255,255,.25)"></span>
+        </div></div>
+        <div class="vis"><div class="chart"><b data-i18n="c1_n">۳٫۲ برابر</b><div class="bars"><i style="--h:22;--n:0"></i><i style="--h:26;--n:1"></i><i style="--h:31;--n:2"></i><i style="--h:40;--n:3"></i><i style="--h:48;--n:4"></i><i style="--h:61;--n:5"></i><i style="--h:78;--n:6"></i><i style="--h:100;--n:7"></i></div></div></div>
+      </div>
+      <div class="rail" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2 data-i18n="w_h">نمونه‌کارها</h2>
+      <div class="cases">
+        <article class="case c-narvan" style="--i:0">
+          <div class="case-text">
+            <h3 data-i18n="c1_h">نارون</h3>
+            <p class="kind" data-i18n="c1_k">کافه و برشته‌کاری قهوه</p>
+            <p class="result"><b data-i18n="c1_n">۳٫۲ برابر</b><span data-i18n="c1_r">فروش آنلاین در هشت ماه</span></p>
+          </div>
+          <div class="plate" aria-hidden="true"><span>نارون</span></div>
+        </article>
+        <article class="case c-mehrsa" style="--i:1">
+          <div class="case-text">
+            <h3 data-i18n="c2_h">مهرسا</h3>
+            <p class="kind" data-i18n="c2_k">کلینیک پوست و زیبایی</p>
+            <p class="result"><b data-i18n="c2_n">۶۴٪ بیشتر</b><span data-i18n="c2_r">رزرو آنلاین در یک فصل</span></p>
+          </div>
+          <div class="plate" aria-hidden="true"><span>مهرسا</span></div>
+        </article>
+        <article class="case c-tara" style="--i:2">
+          <div class="case-text">
+            <h3 data-i18n="c3_h">تارا</h3>
+            <p class="kind" data-i18n="c3_k">فروشگاه آنلاین پوشاک</p>
+            <p class="result"><b data-i18n="c3_n">۴۱٪ کمتر</b><span data-i18n="c3_r">هزینه‌ی جذب هر مشتری</span></p>
+          </div>
+          <div class="plate" aria-hidden="true"><span>تارا</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="arch"><img src="portrait.webp" alt="" width="900" height="1468" loading="lazy"></div>
+      <div>
+        <h2 data-i18n="a_h">دوازده سال کنار بنیان‌گذارها.</h2>
+        <div class="figures">
+          <p><b data-count="12" data-suf="">۱۲</b><span data-i18n="f1">سال</span></p>
+          <p><b data-count="80" data-suf="+">۸۰+</b><span data-i18n="f2">برند</span></p>
+          <p><b data-count="3" data-suf="">۳</b><span data-i18n="f3">کشور</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote class="wrap">
+      <p data-i18n="q1">«اولین مشاوری بود که پیش از حرف‌زدن درباره‌ی لوگو، سراغ مشتری‌های ما رفت.»</p>
+      <cite><b data-i18n="q1_n">لیلا رستگار</b>، <span data-i18n="q1_r">هم‌بنیان‌گذار نارون</span></cite>
+    </blockquote>
+  </section>
+
+  <section class="invite" id="invite">
+    <span class="ghost-mark" aria-hidden="true">سعیدی</span>
+    <div class="wrap">
+      <h2 data-i18n="i_h">قدم اول یک گفت‌وگوی سی‌دقیقه‌ای است.</h2>
+      <a class="btn btn-dark" href="mailto:hello@drsaeedi.example" data-i18n="cta">رزرو گفت‌وگو</a>
+      <p class="contact">
+        <span><span data-i18n="mail">ایمیل</span> <bdi dir="ltr">hello@drsaeedi.example</bdi></span>
+        <span><span data-i18n="insta">اینستاگرام</span> <bdi dir="ltr">@dr.saeedi</bdi></span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span class="nav-mark" aria-hidden="true">سعیدی</span>
+  <span data-i18n="note">نسخه‌ی پیش‌نمایش. عکس، نام پروژه‌ها، عددها و نقل‌قول نمونه‌اند.</span>
+</footer>
+
+<script>
+(function () {
+  var en = {
+    nav_s: "Services", nav_j: "Journey", nav_w: "Work", cta: "Book a conversation",
+    name: "Dr. Saeedi", role: "Brand and digital marketing strategist",
+    lead: "I turn your name into a brand people remember.",
+    belief_h: "People compare products. They remember brands.",
+    v1_h: "Brand strategy", v1_t: "3 to 5 weeks", v2_h: "Name and visual identity", v2_t: "6 to 8 weeks",
+    v3_h: "Digital campaigns", v3_t: "90-day cycles", v4_h: "Personal brands for leaders", v4_t: "Monthly retainer",
+    j_h: "From a name to a mark, in four stations",
+    n1: "1", n2: "2", n3: "3", n4: "4",
+    s1_h: "Listen", s1_o: "For two weeks I only listen: to you, your team and ten real customers.", s1_len: "Two weeks",
+    s2_h: "Define", s2_o: "We write the brand in one sentence. Every later decision is measured against it.", s2_len: "Three weeks",
+    s3_h: "Build", s3_o: "The name, colour, type and the brand book take shape.", s3_len: "Six weeks",
+    s4_h: "Be seen", s4_o: "The campaign goes live and we review the numbers together every week.", s4_len: "First ninety days",
+    v_sent: "“Coffee whose name you remember.”",
+    w_h: "Selected work",
+    c1_h: "Narvan", c1_k: "Café and coffee roastery", c1_n: "3.2×", c1_r: "online sales in eight months",
+    c2_h: "Mehrsa", c2_k: "Skin and beauty clinic", c2_n: "64% more", c2_r: "online bookings in one season",
+    c3_h: "Tara", c3_k: "Online clothing store", c3_n: "41% lower", c3_r: "cost to win each customer",
+    a_h: "Twelve years beside founders.", f1: "years", f2: "brands", f3: "countries",
+    q1: "“The first consultant who went to our customers before saying a word about the logo.”", q1_n: "Leila Rastegar", q1_r: "Co-founder, Narvan",
+    i_h: "The first step is a thirty-minute conversation.",
+    mail: "Email", insta: "Instagram",
+    note: "Preview version. The photo, project names, figures and quote are samples."
+  };
+  var nodes = document.querySelectorAll("[data-i18n]"), fa = {};
+  nodes.forEach(function (n) { fa[n.dataset.i18n] = n.textContent; });
+  var root = document.documentElement, btn = document.getElementById("lang"), mark = document.getElementById("mark");
+  var titles = { fa: document.title, en: "Dr. Saeedi, brand strategist" };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var touch = window.matchMedia("(hover: none)").matches;
+  var faDigits = "۰۱۲۳۴۵۶۷۸۹";
+  function num(n) { var s = String(n); return root.lang === "en" ? s : s.replace(/\d/g, function (d) { return faDigits[d]; }); }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* the statement: words light up as the scene advances */
+  var reveal = document.getElementById("reveal"), words = [];
+  function splitWords() {
+    var parts = reveal.textContent.trim().split(/\s+/), gold = +reveal.dataset.gold;
+    reveal.textContent = "";
+    words = parts.map(function (w, i) {
+      var s = document.createElement("span"); s.className = "w" + (i >= parts.length - gold ? " gold" : ""); s.textContent = w;
+      reveal.appendChild(s); if (i < parts.length - 1) reveal.appendChild(document.createTextNode(" "));
+      return s;
+    });
+  }
+  function markSent() { var e = document.querySelector(".sent"), t = e.textContent; e.textContent = ""; var m = document.createElement("em"); m.textContent = t; e.appendChild(m); }
+  var counts = document.querySelectorAll("[data-count]");
+  function setCounts(t) { counts.forEach(function (c) { c.textContent = num(Math.round(+c.dataset.count * t)) + c.dataset.suf; }); }
+
+  function setLang(l) {
+    var d = l === "en" ? en : fa;
+    root.lang = l; root.dir = l === "en" ? "ltr" : "rtl";
+    nodes.forEach(function (n) { n.textContent = d[n.dataset.i18n]; });
+    btn.textContent = l === "en" ? "فا" : "EN";
+    btn.setAttribute("aria-label", l === "en" ? "نمایش فارسی" : "Switch to English");
+    mark.setAttribute("aria-label", l === "en" ? "Dr. Saeedi" : "دکتر سعیدی");
+    document.title = titles[l];
+    splitWords(); setCounts(1); markSent(); update();
+  }
+  btn.addEventListener("click", function () {
+    var next = root.lang === "en" ? "fa" : "en";
+    try { history.replaceState(null, "", next === "en" ? "#en" : "#fa"); } catch (e) {}
+    setLang(next);
+  });
+
+  var hw = document.getElementById("hw"), hero = document.getElementById("top"), bar = document.getElementById("bar");
+  var journey = document.getElementById("journey"), steps = document.querySelectorAll(".step"), vis = document.querySelectorAll(".vis");
+  steps.forEach(function (s, i) { s.querySelector("button").addEventListener("click", function () {
+    var jr = journey.getBoundingClientRect(), vh = window.innerHeight;
+    window.scrollTo({ top: window.scrollY + jr.top + (i + 0.5) / steps.length * (jr.height - vh), behavior: reduce ? "auto" : "smooth" });
+  }); });
+  var svcs = document.querySelectorAll(".svc"), invite = document.getElementById("invite"), counted = false;
+
+  function update() {
+    var vh = window.innerHeight;
+    /* scene 1 */
+    var hr = hw.getBoundingClientRect(), hp = reduce ? 0 : clamp(-hr.top / Math.max(1, hr.height - vh));
+    hero.style.setProperty("--hp", hp.toFixed(4));
+    var lit = reduce ? words.length : Math.round(clamp((hp - 0.42) / 0.45) * words.length);
+    words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); });
+    bar.classList.toggle("show", hr.bottom < vh * 0.5);
+
+    /* scene 2 */
+    if (!reduce) {
+      var jr = journey.getBoundingClientRect(), jp = clamp(-jr.top / Math.max(1, jr.height - vh));
+      var idx = Math.min(steps.length - 1, Math.floor(jp * steps.length));
+      steps.forEach(function (s, i) { s.classList.toggle("on", i === idx); });
+      vis.forEach(function (v, i) { v.classList.toggle("on", i === idx); });
+      journey.style.setProperty("--jp", ((idx + 1) / steps.length * 0.25 + jp * 0.75).toFixed(4));
+      var ib = invite.getBoundingClientRect();
+      invite.style.setProperty("--gp", clamp((vh - ib.top) / (vh + ib.height)).toFixed(3));
+    }
+    if (touch) svcs.forEach(function (s) { var b = s.getBoundingClientRect(), c = b.top + b.height / 2; s.classList.toggle("on", c > vh * 0.4 && c <= vh * 0.4 + b.height); });
+
+    if (!counted && counts[0].getBoundingClientRect().top < vh * 0.9) {
+      counted = true;
+      if (!reduce) {
+        var t0 = performance.now();
+        (function tick(now) { var t = Math.min(1, (now - t0) / 1400); setCounts(1 - Math.pow(1 - t, 3)); if (t < 1) requestAnimationFrame(tick); })(t0);
+      }
+    }
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  /* arrivals: each block comes in when the reader reaches it */
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    [["main h2, .svc, .figures p, .quote p, .quote cite, .invite .btn, .contact", ""], [".case, .arch", "zoom"]].forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (el) {
+        el.setAttribute("data-r", g[1]);
+        if (el.matches(".svc, .figures p")) el.style.setProperty("--d", Array.prototype.indexOf.call(el.parentNode.children, el));
+        io.observe(el);
+      });
+    });
+    root.classList.add("m");
+  }
+
+  /* the studio light leans toward the pointer */
+  if (!reduce && !touch) hero.addEventListener("pointermove", function (e) {
+    var b = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (e.clientX - b.left) + "px"); hero.style.setProperty("--my", (e.clientY - b.top) + "px");
+  });
+
+  window.addEventListener("hashchange", function () { if (location.hash === "#en") setLang("en"); else if (location.hash === "#fa") setLang("fa"); });
+  if (location.hash === "#en") setLang("en"); else { splitWords(); markSent(); update(); }
+})();
+</script>
+</body>
+</html>
